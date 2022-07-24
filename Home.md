@@ -1,17 +1,3 @@
-# Introduction
-Modern technology has evolved to a point where we are able to acquire, with advanced microscopes, precise and high-resolution images. However, to process such amounts of complex information, we usually resorted to manual protocols of analysis, which are very time-consuming. In addition, manual processing of the data introduces user bias and a lack of reproducibility. Therefore, automation of the analysis and reduction of processing time should become on of the main objectives of the field. 
-To overcome the limitations mentioned above, several computational tools like FIJI - a common platform for biological-image analysis used nowadays - have been established in the research community. We have choosen FIJI (It’s Just Image J) (Schindelin et al. 2012) as our main tool for this project, it contains the largest set of plugins available, a great variety of functionalities and allow creation of macros to automate some of the processes.
-The main focus of this project is to create a pipeline to generate a standardised image analysis protocol to allow the comparison of samples from different experimental setups. Here we propose a set of macros for FIJI, which automatize the processing of the samples, analysis of stacks and quantify 3D volumes. With computational approaches like this one, the user bias of the analysis can be significantly reduced. 
-Despite having reduced the human bias, there is still a bias that comes from the segmentation process of the stacks itself. More specifically it is introduced by the user-supervised training of the auto-segmentation algorithm. To reduce it, the pipeline runs through, in our case, four user-trained algorithms which are later averaged and thresholded to achieve a closer-to-reality segmented sample,  capable of compensating for this bias. 
-With the Digital 3D-Atlas MAKER (DAMAKER) we created a digital 3D processing method useful for investigating the temporal and morphogenetic changes in the hindbrain of Zebrafish embryos (Blanc et al. 2022, unpublished). We have developed a series of macros in ImageJ Macro language with which we implemented new functionalities in FIJI as well as automatized some of the preexisting ones, to make more efficient the image processing. 
-Moreover, the pipeline is flexible to modifications to fit different experimental batches, organs and/or model organisms. To do so requires little to no coding language knowledge, meaning this tool suitable for all researchers regardless of their computational skills. 
-We also provide an R Code tool that plots the data obtained in some of the outputs. And a python script to analyze the shape of the 3D models obtained through the pipeline.
-
-![image](https://user-images.githubusercontent.com/102226466/180606064-5ddbed93-e7c0-4d2b-8d63-2dae5153aaf5.png)
-
-Fig 1. DAMAKER image analysis pipeline diagram. (A) Processing: The user will manually select, crop and flip the stacks to be registered. Once automatically registered, the aligned single-channel stacks will be automatically processed with a trained segmentation algorithm, using the Segmentation Macro, and give back a user-segmented single-channel stacks. From here, an option is to either obtain contextualized single-channel stacks with the Contextualization Macro or skip that step and average the user segmented samples and run them through a threshold (User Average and Threshold Macros). When these steps are finalized, we obtain a binary sample single-channel stack. (B) Quantification: From the Binary sample single-channel stacks with the Global Quantification Macro we obtain a Datasheet with the volume of signal in each sample stack. From the same stack (Binary sample single-channel) throughout the pipeline we can reslice it and run a slice-by-slice quantification, obtaining a set of Datasheets detailing the Signal axis Distribution of the samples. (C) Model generation: Again from the Binary sample single-channel stacks after Sample Averaging and submitting them through a threshold, we obtain a resulting stack, a model of quality assessment and a model integrated into the atlas.
-In red text we can see represented the process or macros, in black text the items either the user or the system will provide, in black squares, the stacks or images and in white squares the data sheets. 
-
 # DAMAKER
 ## 1. Process
 We here include macros that automatize functions of the Fiji software. They can be implemented just by running the code from the Fiji panel: Plugins > Macros > Edit Macro > Run. 
@@ -29,6 +15,7 @@ If tissue shape is not something that needs to be preserved for your analyses, t
 ## 3. User graphical Interface
 When macros (like the Average or Threshold) are executed, an interface panel will appear on the screen. This new window contains a file browser in which you can select the Input and Output directories you want the pipeline to use and also edit certain parameters such as the number of stacks or channels that best suit your requirements. 
 Nonetheless, we recommend that the Input and Output file folders are the same, as sometimes when they do not match the macros present some issues when run. 
+
 ![image](https://user-images.githubusercontent.com/102226466/180609227-4168d695-eea9-4fd9-9ef0-7bcd35f87661.png)
 
 Fig 2. Fiji Macro GUI
@@ -90,7 +77,7 @@ Fig 5. Input and Output stacks of the AutoMathOperator Macro, Substraction. As s
 The User Average Macro allows to make an average among users segmentations of the different signals of a variety of channels (selected) for a chosen folder of stacks.
 The purpose of this process is to get a single stack containing an average of the initial signal of interest for each the samples. It transforms what where before binary samples into stacks with a range of pixel values between 0 and 255
 
-All the stack averaged must be of fitting dimension. They must contain a similar number of slices, have similar dimensions and resolution. 
+All the stack averaged must be of fitting dimensions. They must contain a similar number of slices, have similar dimensions and resolution. 
 If a User Average is wanted, the number of Users selected in the interface must be above zero and equal to the number of Users that want to be averaged for each stack. 
 If you want a Sample Average, then the numbers of Users selected in the interface must be zero. Moreover the Name string should be that of all files wanted as input.
 
