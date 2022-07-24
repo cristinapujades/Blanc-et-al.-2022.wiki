@@ -89,15 +89,15 @@ Fig 6. Input and Output stacks of the User Average Macro. As seen in the stacks,
 ![image](https://user-images.githubusercontent.com/102226466/180611956-bcdd745b-4ea2-440f-8e82-3e6a74b29df0.png)
 
 ### 04. Threshold
-The Threshold Macro allows the user to filter or threshold all files within a folder and obtain a stack representing different levels of consensus selected. The user can choose through the interface the number of thresholds they want to apply to the stacks.  
+The Threshold Macro allows the user to filter or threshold all files within a folder and obtain a stack representing different levels of consensus selected when applied to an average. The user can choose through the interface the number of thresholds they want to apply to the stacks.  
 
 This is particularly useful when deciding which is the minimum amount of identic signals to consider a stack valid. By having different thresholds of the same stack we can compare which consensus will suit best the analysis. 
 
-As an input the user should add a file direcory containing the User Averaged or sample averaged stacks. After runing the pipeline, we will have an output of a binary stack representing the different thresholds.
+As an input the user should add a file direcory containing the User Averaged or sample averaged stacks. After runing the macro, we will have an output of a binary stack representing the different thresholds.
 
 ![image](https://user-images.githubusercontent.com/102226466/180609747-03e7c6dd-1423-477a-b2dc-d9178357c2df.png)
 
-Fig 7. Input and Output stacks of the User Threshold Macro. On the stack to the left we can observe a stack that matches the threshold 2.4. What this means is that, to output this stack at least two of the images match for each pixel. For the center stack, a 3 out of 4 threshold was established. On the las stack, the one on the right, a threshold of 4 out of 4 pixes to match was establish. What this implies is that fewer pixels will be equal in all of them and therefore, the output stack will display a relatively smaller signal domain (in white). The images are taken after an dAiP is applied to the stack.
+Fig 7. Input and Output stacks of the User Threshold Macro. On the stack to the left we can observe a stack of threshold 2.4. What this means is that, to output this stack at least two of the images used for the averaging match for each pixel shown. For the center stack, a 3 out of 4 threshold was established. On the last stack, the one on the right, a threshold of 4 out of 4 images used for the averaging match was establish. What this implies is that the signal shown will be the one common among all the images used for the averaging, the output stack will display a relatively smaller signal domain (in white). Moroever the usefulness of a 4 out 4 threshold is arguable, as for exemple, in the case of an averaging among users only the smallest segmentation will be retained effectively canceling the user bias compensation. The images are taken after an dAiP is applied to the stack.
 
 ![image](https://user-images.githubusercontent.com/102226466/180609796-ea3d0af2-46a3-4aa0-9b2c-33710ced6467.png)
 
@@ -112,6 +112,8 @@ The Global Quantification Macro is a useful tool to quantify the total volume of
 
 The pipeline has as an Input a folder directory containig a series of stack files. In our case the User Averaged stack. After running through the algorithm, we obtain (output) a Data sheet with a set of values containing the volume varaible of each stack in cubic micrometers (μm3). 
 
+Here the user should, before using the macro, edit the settings of the 3D object counter to compute only volume measurments. 
+
 ![image](https://user-images.githubusercontent.com/102226466/180612057-8d3d479a-8fb9-42a2-b3cb-cd50176b6f84.png)
 ![image](https://user-images.githubusercontent.com/102226466/180612071-4b6eb0ff-fc61-44e2-87ae-59c0c9decefe.png)
 ![image](https://user-images.githubusercontent.com/102226466/180612105-6c2573a7-5294-4686-87ba-6c16b6f4b6c8.png)
@@ -122,10 +124,10 @@ The pipeline has as an Input a folder directory containig a series of stack file
 ![image](https://user-images.githubusercontent.com/102226466/180612259-821acba0-0eac-4fdc-89b0-d7f360fc4ef2.png)
 
 ### 06. Slice by Slice Quantification (Axis Distribution)
-The Slice-by-slice Quantification Macro quantifies the volume, not of the whole sample but of every slice of it. It takes the values along the three body axis of each binary stack (oriented in a dorsal view) of a folder and runs it through the FIJI 3D Object Counter, to give back a Data sheet with the volume in cubic micrometers (μm3) of the signal emmited on each slice. 
+The Slice-by-slice Quantification Macro quantifies the volume, not of the whole sample but of slice of it. It takes the values along the three body axis of each binary stack (oriented in a dorsal view) of a folder and runs it through the FIJI 3D Object Counter, to give back a Data sheet with the volume in cubic micrometers (μm3) of the signal displayed in each slice. 
 
-The code needs to be adjusted in order to fit the size of the sample. The reason behing this is that the FIIJI 3D Object Counter is uanble to run if a slice of the sample is empty. 
-We already provide the user with two basic models of Zebrafish 48 hpf and 72 hpf. If the models the user is sampling differ on size, organ or species, the code should be corrected
+The code needs to be adjusted in order to fit the size of the sample. The reason behing this is that the FIJI 3D Object Counter is uanble to run if a slice of the sample is empty. 
+We already provide the user with the settings for Zebrafish hindbrain observed at 48 hpf and 72 hpf. If the models the user is sampling differs in size, organ or species, the code should be adjusted by assessing the begining and end slice of the tissue along the different axes. Another solution, in case the signal analyzed is of really low volume within a larger one, is to use the negative imprint of the smaller on onto the larger one and compute the difference afterwards.
 
 The pipeline gets as Input a binary stack and after running gives back (output) a Data sheet named: “Body Axis” + “File Name”.xlsx.
 
@@ -144,15 +146,15 @@ Fig 9. Slice-by-slice Quantification ploted with R Code. On the figure we can se
 
 ### 07. Sample Average
 The Sample Average Macro allows to make the average between a selected number of samples for two channels UserAveraged Threshold.
-The utility for this is to have a simplified stack of your samples in where all qualities expressed in each one are now represented collectively.
+The utility for this is to have a stack of your samples in where all qualities expressed in each one are now represented collectively.
 
 As an Input we select the files named UserAveraged + “Channel Number” + E + “Sample Number”.tif. After running them through the pipeline we obtain a Sample Averaged single-channel stack named: SampleAveraged + C + “Channel Number”.tif.
 
-Through the interface the user can change the input name the code wi seach for. To suit the names of the files.
+Through the interface the user can change the input name the code will search for. 
 
 ![image](https://user-images.githubusercontent.com/102226466/180609924-feb86db9-7747-4cb1-948d-a0533447636c.png)
 
-Fig 10. Input and Output stacks of the Sample Average Macro. As seen in the stacks, what was before (top image) was an average of the stacks the different users sliced. On the bottom one, we find the output, an averaged stack of all the samples displaying a closer-toreality stack. The images are taken after an dAiP is applied to the stack. 
+Fig 10. Input and Output stacks of the Sample Average Macro. As seen in the stacks, what was before (top image) was an average of the stacks the different users sliced. On the bottom one, we find the output, an averaged stack of all the samples displaying a closer-to reality stack. The images are taken after an dAiP is applied to the stack. 
 
 ![image](https://user-images.githubusercontent.com/102226466/180612607-347f0fe8-d772-41c5-a253-6f7bd9194193.png)
 ![image](https://user-images.githubusercontent.com/102226466/180612629-2f5e5816-e1da-4ddc-81c2-4549f1fb501c.png)
@@ -168,19 +170,19 @@ The output can be modified to adjust different number of samples. To change it, 
 
 ![image](https://user-images.githubusercontent.com/102226466/180610048-a2bd3357-6384-40fe-a08b-636326bc6007.png)
 
-Fig 12. Input and Output stacks of the Channel Merge Macro. We obtain a merged stack of both channel shignals. In color red, channel 2, and in yellow channel 1, obtained from the combination of red and green from both.
+Fig 12. Input and Output stacks of the Channel Merge Macro. We obtain a merged stack of both channel signals. In color red, channel 2, and in yellow channel 1, obtained from the combination of red and green from both.
 
 ![image](https://user-images.githubusercontent.com/102226466/180612659-bce44466-cae8-4db3-b1cb-674e288022e4.png)
 
 ## 5. Signal Axis Distribution (R code)
-The R code we provide is an easy tool to process the data sheets obtained from the different quantification macros. By seting your working directory to the file folder of the .xlsx files (in code line 3, marked as red text) and calling your file (“FileName.xlsx” in line 4, marked in red text) you should be able to open the data sheets from R Code and run the pipeline.
+The R code we provide is an easy tool to process the data sheets obtained from the different quantification macros. By setting your working directory to the file folder of the .xlsx files (in code line 3, marked as red text) and calling your file (“FileName.xlsx” in line 4, marked in red text) you should be able to open the data sheets from R Code and run the pipeline.
 
-For the code to be able to read the data sheets, the file should be stored in the same director the user sets as working directory setwd("Add Working Directory of File"). Moreover, note that the file suffix of the data sheet should be .xlsx (for example: file <- “FileName.xlsx”) and no other version of simillar format (like, for example: .xls). 
+For the code to be able to read the data sheets, the file should be stored in the same directory the user sets as working directory setwd("Add Working Directory of File"). Moreover, note that the file suffix of the data sheet should be .xlsx (for example: file <- “FileName.xlsx”) and no other version of simillar format (like, for example: .xls). 
 It has to be taken into account that the data sheets obtained from the Global Quantification Macro are not aranged in a way that is readable for the code. Some changes (as detailed below) need to be made
 
 ![image](https://user-images.githubusercontent.com/102226466/180613240-cba5b36a-6700-4bf5-aaca-99d1752a6334.png)
 
-1.The different data sheets obtained, contain a single column of values corresponding to the quantification of a particular CnEn and a set of rows corresponding to the quantification in cubic micrometres. Said columns  have to be merged together manualy to create a new data sheet with a column for each sample and its two channels. Moreover, a third column needs to be added after each set of channels containing the average of the two. 
+1.The different data sheets obtained, contain a single column of values corresponding to the quantification of a particular CnEn and a set of rows corresponding to the quantification in cubic micrometers. Said columns  have to be merged together manualy to create a new data sheet with a column for each sample and its two channels. Moreover, a third column needs to be added after each set of channels containing the average of the two. 
 
 ![image](https://user-images.githubusercontent.com/102226466/180613274-c28914cb-ff8d-491b-9a03-ba68252e7756.png)
 
