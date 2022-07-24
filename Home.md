@@ -101,14 +101,8 @@ The pipeline has as an Input a folder directory containig a series of stack file
 
 Here the user should, before using the macro, edit the settings of the 3D object counter to compute only volume measurments. 
 
-![image](https://user-images.githubusercontent.com/102226466/180612057-8d3d479a-8fb9-42a2-b3cb-cd50176b6f84.png)
-![image](https://user-images.githubusercontent.com/102226466/180612071-4b6eb0ff-fc61-44e2-87ae-59c0c9decefe.png)
-![image](https://user-images.githubusercontent.com/102226466/180612105-6c2573a7-5294-4686-87ba-6c16b6f4b6c8.png)
-![image](https://user-images.githubusercontent.com/102226466/180612176-31df0e20-98af-4a07-b0c7-6944d4aced80.png)
-![image](https://user-images.githubusercontent.com/102226466/180612200-2ad02f11-6620-47bb-accb-5943820a10ef.png)
-![image](https://user-images.githubusercontent.com/102226466/180612217-3100d86e-6f73-46cd-a7c0-462ef8ee5298.png)
-![image](https://user-images.githubusercontent.com/102226466/180612249-26acc1e2-a092-4a3f-a618-7625f0a0fa0f.png)
-![image](https://user-images.githubusercontent.com/102226466/180612259-821acba0-0eac-4fdc-89b0-d7f360fc4ef2.png)
+![globalQuant1](https://user-images.githubusercontent.com/102226466/180668166-bab065da-4e29-4111-9a8e-333c6c8a7121.png)
+![globalQuant2](https://user-images.githubusercontent.com/102226466/180668168-966bb674-6331-48ba-8060-ea68268a5f99.png)
 
 ### 06. Slice by Slice Quantification (Axis Distribution)
 The Slice-by-slice Quantification Macro quantifies the volume, not of the whole sample but of slice of it. It takes the values along the three body axis of each binary stack (oriented in a dorsal view) of a folder and runs it through the FIJI 3D Object Counter, to give back a Data sheet with the volume in cubic micrometers (μm3) of the signal displayed in each slice. 
@@ -122,14 +116,9 @@ The pipeline gets as Input a binary stack and after running gives back (output) 
 
 Fig 9. Slice-by-slice Quantification ploted with R Code. On the figure we can see at the top part a representation of the axis direction of each of the slices. At the bottom, the resulting plots of the quantification. The mesaure is done with the ratio between channel 2 and channel 1. From left to right the antero posterior, dorso ventral and lateral medio lateral slices ans its designated plots are represented. 
 
-![image](https://user-images.githubusercontent.com/102226466/180612370-9496355a-f2e3-44c8-9bfe-af86ca00e5a7.png)
-![image](https://user-images.githubusercontent.com/102226466/180612392-b0b5d421-75da-4958-8365-07e3c0c762f4.png)
-![image](https://user-images.githubusercontent.com/102226466/180612417-3dd5e57a-0d48-43b5-8a0f-60f278d1b0bf.png)
-![image](https://user-images.githubusercontent.com/102226466/180612435-b497a649-ff02-4ce6-9c84-adc32bd607a5.png)
-![image](https://user-images.githubusercontent.com/102226466/180612456-bdf66299-6df7-45ed-8d17-9c2f512c9727.png)
-![image](https://user-images.githubusercontent.com/102226466/180612469-cba4aa7e-6e71-4e0d-afaf-25ceb2ab03fe.png)
-![image](https://user-images.githubusercontent.com/102226466/180612499-b5d14449-0da7-4e61-89e0-f38a847b1340.png)
-![image](https://user-images.githubusercontent.com/102226466/180612530-c74ed47a-5e12-4fd7-a84e-f5714b071ed2.png)
+![Auto3axis1](https://user-images.githubusercontent.com/102226466/180668178-a9339c66-3ee4-43d6-857c-50256dc8abab.png)
+![Auto3axis2](https://user-images.githubusercontent.com/102226466/180668184-782184ed-ea21-42e0-bc83-4980cd6e14e6.png)
+
 
 ### 07. Sample Average
 The Sample Average Macro allows to make the average between a selected number of samples for two channels UserAveraged Threshold.
@@ -143,9 +132,8 @@ Through the interface the user can change the input name the code will search fo
 
 Fig 10. Input and Output stacks of the Sample Average Macro. As seen in the stacks, what was before (top image) was an average of the stacks the different users sliced. On the bottom one, we find the output, an averaged stack of all the samples displaying a closer-to reality stack. The images are taken after an dAiP is applied to the stack. 
 
-![image](https://user-images.githubusercontent.com/102226466/180612607-347f0fe8-d772-41c5-a253-6f7bd9194193.png)
-![image](https://user-images.githubusercontent.com/102226466/180612629-2f5e5816-e1da-4ddc-81c2-4549f1fb501c.png)
-![image](https://user-images.githubusercontent.com/102226466/180612641-135114f8-4dcc-4667-a82c-bac3af138e5c.png)
+![SampleAverage](https://user-images.githubusercontent.com/102226466/180668233-a96d9969-c127-494d-9d0c-5912eba73118.png)
+
 
 ### 08. Channel Merge
 The Channel Merge Macro combines two individual channels of samples together. It does so throught all files of a folder. With this we obtain back a dual-channel stack, as we had at the beginning.
@@ -159,7 +147,8 @@ The output can be modified to adjust different number of samples. To change it, 
 
 Fig 12. Input and Output stacks of the Channel Merge Macro. We obtain a merged stack of both channel signals. In color red, channel 2, and in yellow channel 1, obtained from the combination of red and green from both.
 
-![image](https://user-images.githubusercontent.com/102226466/180612659-bce44466-cae8-4db3-b1cb-674e288022e4.png)
+![ChannelMerge](https://user-images.githubusercontent.com/102226466/180668241-8f249b69-f17a-4031-86ad-6dd84f5edd81.png)
+
 
 ## 5. Signal Axis Distribution (R code)
 The R code we provide is an easy tool to process the data sheets obtained from the different quantification macros. By setting your working directory to the file folder of the .xlsx files (in code line 3, marked as red text) and calling your file (“FileName.xlsx” in line 4, marked in red text) you should be able to open the data sheets from R Code and run the pipeline.
@@ -172,7 +161,6 @@ It has to be taken into account that the data sheets obtained from the Global Qu
 1.The different data sheets obtained, contain a single column of values corresponding to the quantification of a particular CnEn and a set of rows corresponding to the quantification in cubic micrometers. Said columns  have to be merged together manualy to create a new data sheet with a column for each sample and its two channels. Moreover, a third column needs to be added after each set of channels containing the average of the two. 
 
 ![image](https://user-images.githubusercontent.com/102226466/180613274-c28914cb-ff8d-491b-9a03-ba68252e7756.png)
-
 
 2.A new datasheet needs to be created. Inside it, each sheet must be named in a particular manner, corresponding to the body axis it is refering to. For example, the Antero-Posterior axis (output and original file name: AP + “File Name”.xlsx) columns should be in a sheet named: AP; the Dorso-Ventral axis i one named: DV and; the Lateral-Medio-Lateral in one named: LML. 
 
