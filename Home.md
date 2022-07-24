@@ -21,7 +21,7 @@ Nonetheless, we recommend that the Input and Output file folders are the same, a
 Fig 2. Fiji Macro GUI
 
 ## 4. Macros
-Along the code provided with the macros, a set of colored boxes arround the text inform of the purpose of the selected chunks of code. In black text, the code; in red text, the changes that can be made, in a yellow box, the interface; in a blue box, inputs of the code; and in a green box, the output of the macro. 
+Along the code provided with the macros, a set of colored boxes arround the text inform of the purpose of the selected chunks of code. In a orange box, the interface; in a blue box, inputs of the code; and in a green box, the output of the macro. 
 
 ### 00. Auto Channel Splitter 
 The AutoChannel Splitter Macro takes all multi-channel stacks of a folder direrctory and splits them into single-channel stacks of each sample.
@@ -32,10 +32,7 @@ The Macro requires as an Input a folder directory and gives as an Output a set o
 
 Fig 3. Input and Output stacks of the Auto Channel Splitter Macro.On the top image, we can observe a dual channel stack we used as an Input. The images on the center and bottom, are the different channels of signals separated. On the center (in green) we show channel 1, and at the bottom (in red), channel 2.The images are taken after a dMiP is applied to the stack. 
 
-![image](https://user-images.githubusercontent.com/102226466/180611705-4964aca1-ddc3-44d0-855b-e2e8811d6d3b.png)
-![image](https://user-images.githubusercontent.com/102226466/180611590-105bfd3d-919e-4945-851c-cb721a2b1b2a.png)
-![image](https://user-images.githubusercontent.com/102226466/180611669-b115fff4-e24b-4e7d-b853-006de7bb8ec0.png)
-
+![AutochannelSplitter](https://user-images.githubusercontent.com/102226466/180666995-e48d0997-93ed-4f28-aa10-8fd60517a2c4.png)
 
 ### 01. AutoSegmentation
 The Autosegmentation Macro has the purpose of segmenting all multi-channel, registered staks of a folder and leverages the Trainable Weka Segmentation (TWS) 3D (Arganda-Carreras et al. 2017). Each channel going through the pipeline will be segmented by all user-trained classifiers named: C + U + “User Number”.model. 
@@ -49,11 +46,7 @@ Fig 4. Input and Output stacks of the AutoSegmentation Macro. As seen in the sta
 
 Note that the code line 43 call(“java.lang.System.gc”); is necessary to run the code, as it clears the memory RAM, avoiding crashing of the computer while running the macro.  
 
-![image](https://user-images.githubusercontent.com/102226466/180611750-e37c4936-cd14-4c1e-ba78-ce816bf6ef0e.png)
-![image](https://user-images.githubusercontent.com/102226466/180611768-b3554902-54ce-4e36-82a6-91e30b630bf7.png)
-![image](https://user-images.githubusercontent.com/102226466/180611805-cfe0fe66-1975-4e0d-8fae-e06606ac6452.png)
-![image](https://user-images.githubusercontent.com/102226466/180611822-1a1864c4-dc40-4948-9b7c-5e61c0ad833b.png)
-
+![AutoSegmentation](https://user-images.githubusercontent.com/102226466/180667007-e0455a13-fbe0-4a61-9b2f-3959584a70ab.png)
 
 ### 02. Contextualization and Intersection
 The AutoMathOperator Macro allows the user to run any of the Image Calculator functions from a single macro. It contains the operations: Add, Subtract, Multiply, AND, OR, XOR, Min, Max, Average, Difference, Copy and Transparent-zero. They can be selected through an interface panel which will appear after selecting the parameters (input and output file directory, number of users, etcetera). 
@@ -68,10 +61,7 @@ As an output you will get a stack named: User + “User Number”+ C + “Channe
 
 Fig 5. Input and Output stacks of the AutoMathOperator Macro, Substraction. As seen in the stacks, there is now an imprint (in white domains) of where the desired signal (channel 2) overlaps the tissue wide one (channel 1), representing the signal of C1 minus C2; and channel 2 signal in the black domain. The images are taken after an dAiP is applied to the stack. 
 
-![image](https://user-images.githubusercontent.com/102226466/180611876-ed748cab-097d-4ee5-bb0d-3bbfabdd9d90.png)
-![image](https://user-images.githubusercontent.com/102226466/180611888-6083ecb2-a862-4f03-9448-aada219b1fda.png)
-![image](https://user-images.githubusercontent.com/102226466/180611907-7bc3c92e-d253-4f12-adb0-ee5d0e4bea7d.png)
-
+![AutoMathOperator](https://user-images.githubusercontent.com/102226466/180667021-965b87bb-ec75-4034-909a-c4dcb48fcf3c.png)
 
 ### 03. User Average
 The User Average Macro allows to make an average among users segmentations of the different signals of a variety of channels (selected) for a chosen folder of stacks.
@@ -85,8 +75,7 @@ If you want a Sample Average, then the numbers of Users selected in the interfac
 
 Fig 6. Input and Output stacks of the User Average Macro. As seen in the stacks, what was before (top image) a contextualized stack of just one user, after the pipeline we obtain a stack with the average of both signals of the stacks (bottom image). The images are taken after an dAiP is applied to the stack.
 
-![image](https://user-images.githubusercontent.com/102226466/180611944-6942845c-df6a-494e-b32a-cf8632fa332a.png)
-![image](https://user-images.githubusercontent.com/102226466/180611956-bcdd745b-4ea2-440f-8e82-3e6a74b29df0.png)
+![UserAverage](https://user-images.githubusercontent.com/102226466/180667034-4be5c66d-0b8d-4733-a50d-9109633e0c35.png)
 
 ### 04. Threshold
 The Threshold Macro allows the user to filter or threshold all files within a folder and obtain a stack representing different levels of consensus selected when applied to an average. The user can choose through the interface the number of thresholds they want to apply to the stacks.  
@@ -103,9 +92,7 @@ Fig 7. Input and Output stacks of the User Threshold Macro. On the stack to the 
 
 Fig 8 Input and Output stacks of the Threshold Macro. What we can see in this figure is that the more we increase the sample consensus required to select a signal, the more the domain of the signal is reduced. For Threshold 1.5, only one of the stacks needs to display the signal for it to be selected. However, as in case of Threshold 5.5, all samples are required to display a signal (pixel value 255) for it to be selected. The images are taken after an dAiP is applied to the stack. 
 
-![image](https://user-images.githubusercontent.com/102226466/180611993-3f00cf64-1c95-4d37-a19c-53e82cd02cf7.png)
-![image](https://user-images.githubusercontent.com/102226466/180612003-85f3c61e-bde2-4db0-be8a-f81c318a56b2.png)
-![image](https://user-images.githubusercontent.com/102226466/180612017-9f8c374e-a560-4275-9096-3ed741ee724d.png)
+![Threshold](https://user-images.githubusercontent.com/102226466/180667042-3687076f-2521-4e02-a0d9-31888f87e7ae.png)
 
 ### 05. Global Quantification
 The Global Quantification Macro is a useful tool to quantify the total volume of each stack located in a folder directory. It first stablishes a threshold corresponding to the user consensus and then runs the FIJI 3D Object Counter. After it sums up the volume of each object and saves them in a data sheet named: (Consensus level) + “File Name”.xlsx. 
