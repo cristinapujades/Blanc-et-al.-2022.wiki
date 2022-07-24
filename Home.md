@@ -21,7 +21,7 @@ Nonetheless, we recommend that the Input and Output file folders are the same, a
 Fig 2. Fiji Macro GUI
 
 ## 4. Macros
-Along the code provided with the macros, a set of colored boxes arround the text inform of the purpose of the selected chunks of code. In a orange box, the interface; in a blue box, inputs of the code; and in a green box, the output of the macro. 
+Along the code provided with the macros, a set of colored boxes around the text inform of the purpose of the selected chunks of code. In a orange box, the interface; in a blue box, inputs of the code; and in a green box, the output of the macros. 
 
 ### 00. Auto Channel Splitter 
 The AutoChannel Splitter Macro takes all multi-channel stacks of a folder direrctory and splits them into single-channel stacks of each sample.
