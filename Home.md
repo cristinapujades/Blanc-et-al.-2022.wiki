@@ -191,14 +191,14 @@ It has to be taken into account that the data sheets obtained from the Global Qu
 
 ![image](https://user-images.githubusercontent.com/102226466/180613298-f740874b-4d53-4d27-8071-c5516a011dd1.png)
 
-3.Inside each sheet, a certain structure must be applied too. Firstly, there can be no titles to the columns, meaning the fisrt row should be the value of the fisrt slice. Secondly, the first column should be the number of sice each row is refering to. 
+3.Inside each sheet, a certain structure must be applied too. Firstly, there can be no titles to the columns, meaning the fisrt row should be the value of the fisrt slice. Secondly, the first column should be the number of the slice each row is refering to. 
 
-As an Input the pipeline requires the data sheet (with the format mentioned above) to be able to compel the plots. As an outout, you will obtain a set of graphics detailing the quantification values of each slice, sample and body axis. 
+As an Input the pipeline requires the data sheet (with the format mentioned above) to be able to compile the plots. As an output, you will obtain a set of graphics detailing the quantification values of each slice, sample and body axis. 
 For example, this are the tree plots obtained after quantificating slice-by-slice the 2.4 Thresholed samples:
 
 ![image](https://user-images.githubusercontent.com/102226466/180610120-f04cf756-c36c-463a-8454-237dd7bc17de.png)
 
-Fig 13. Slice-by-slice Quantification ploted with R Code. On the three different plots we see the distribuiton of signals along the three axis (AP left, DV central and, LML right) of the Zebrafish hindbrain. Each user (E) is represented with a particular color (E1 in purple, E2 in mint, E3 in cyan, E4 in green, and E5 in yellow), but we can remark a tendency of the distribution (npFit, blue line) and the average distribution among different users (Average, red line).
+Fig 13. Slice-by-slice Quantification ploted with R Code. On the three different plots we see the distribuiton of signals along the three axes (AP left, DV central and, LML right) of the Zebrafish hindbrain. Each user (E) is represented with a particular color (E1 in purple, E2 in mint, E3 in cyan, E4 in green, and E5 in yellow), but we can remark a tendency of the distribution (npFit, blue line) and the average distribution among different users (Average, red line).
 
 ## 6. Tissue Shape (Python Script)
 The python script we provide here takes as input .obj files that can be obtained by simply saving a stack as wavefront.obj in FIJI. The script leverages several libraries that are necessary to install on your python build before running the code, you can find the list of libraries to install in the initialisation/import part of the code (PySimpleGUI, vedo etc..).
